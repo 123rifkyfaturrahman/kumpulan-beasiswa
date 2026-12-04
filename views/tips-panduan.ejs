@@ -335,20 +335,20 @@
             <!-- Filter Category Tabs -->
             <section class="w-full pt-space-md pb-space-sm bg-surface">
                 <div class="max-w-7xl mx-auto px-margin">
-                    <div class="flex flex-wrap items-center gap-space-xs" id="categoryTabContainer">
-                        <button class="filter-tab px-space-md py-space-sm rounded-lg font-label-lg text-label-lg bg-primary text-on-primary shadow-sm transition-all" data-category="all">
+                    <div class="flex flex-wrap items-center gap-space-xs" id="categoryTabContainer" role="group" aria-label="Filter kategori panduan">
+                        <button class="filter-tab px-space-md py-space-sm rounded-lg font-label-lg text-label-lg bg-primary text-on-primary shadow-sm transition-all" data-category="all" aria-pressed="true" type="button">
                             Semua Panduan
                         </button>
-                        <button class="filter-tab px-space-md py-space-sm rounded-lg font-label-lg text-label-lg bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-category="esai">
+                        <button class="filter-tab px-space-md py-space-sm rounded-lg font-label-lg text-label-lg bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-category="esai" aria-pressed="false" type="button">
                             Penulisan Esai &amp; LoA
                         </button>
-                        <button class="filter-tab px-space-md py-space-sm rounded-lg font-label-lg text-label-lg bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-category="bahasa">
+                        <button class="filter-tab px-space-md py-space-sm rounded-lg font-label-lg text-label-lg bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-category="bahasa" aria-pressed="false" type="button">
                             Sertifikasi Bahasa
                         </button>
-                        <button class="filter-tab px-space-md py-space-sm rounded-lg font-label-lg text-label-lg bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-category="wawancara">
+                        <button class="filter-tab px-space-md py-space-sm rounded-lg font-label-lg text-label-lg bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-category="wawancara" aria-pressed="false" type="button">
                             Strategi Wawancara
                         </button>
-                        <button class="filter-tab px-space-md py-space-sm rounded-lg font-label-lg text-label-lg bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-category="dokumen">
+                        <button class="filter-tab px-space-md py-space-sm rounded-lg font-label-lg text-label-lg bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-category="dokumen" aria-pressed="false" type="button">
                             Persiapan Dokumen &amp; Administrasi
                         </button>
                     </div>
@@ -361,7 +361,8 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg" id="guidesGrid">
                         <!-- Guide 1 -->
                         <article class="guide-item group bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col overflow-hidden" data-category="esai">
-                            <div class="relative h-48 w-full overflow-hidden bg-gradient-to-br from-primary to-primary-container">
+                            <a class="relative block h-48 w-full overflow-hidden bg-gradient-to-br from-primary to-primary-container" href="https://lpdp.kemenkeu.go.id/beasiswa/kebijakan-umum/" aria-label="Buka panduan esai kontribusi LPDP">
+                                <img class="absolute inset-0 h-full w-full object-cover" src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=960&amp;q=80" alt="Menulis esai beasiswa" loading="lazy"/>
                                 <div class="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent"></div>
                                 <span class="absolute top-space-sm left-space-sm bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm px-space-sm py-1 rounded-full font-bold">
                                     Esai &amp; LoA
@@ -369,7 +370,7 @@
                                 <span class="absolute bottom-space-sm left-space-sm text-on-primary font-label-sm text-label-sm flex items-center gap-1">
                                     <span class="material-symbols-outlined text-sm">schedule</span> 12 Menit Baca
                                 </span>
-                            </div>
+                            </a>
                             <div class="p-space-lg flex flex-col flex-1 justify-between">
                                 <div>
                                     <div class="flex items-center gap-space-xs mb-space-xs text-secondary font-label-sm text-label-sm font-bold">
@@ -387,17 +388,18 @@
                                     <span class="font-label-sm text-label-sm text-secondary font-bold flex items-center gap-1">
                                         <span class="material-symbols-outlined text-base">file_download</span> Termasuk Template .docx
                                     </span>
-                                    <button class="text-primary font-label-lg text-label-lg font-bold flex items-center gap-0.5 hover:gap-1.5 transition-all" type="button">
-                                        Baca Selengkapnya
+                                    <a class="text-primary font-label-lg text-label-lg font-bold flex items-center gap-0.5 hover:gap-1.5 transition-all" href="https://lpdp.kemenkeu.go.id/beasiswa/kebijakan-umum/">
+                                        Detail Selengkapnya
                                         <span class="material-symbols-outlined text-base">arrow_forward</span>
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
 
                         <!-- Guide 2 -->
                         <article class="guide-item group bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col overflow-hidden" data-category="bahasa">
-                            <div class="relative h-48 w-full overflow-hidden bg-gradient-to-br from-secondary to-primary">
+                            <a class="relative block h-48 w-full overflow-hidden bg-gradient-to-br from-secondary to-primary" href="https://www.ielts.org/take-a-test/preparation-resources" aria-label="Buka panduan persiapan tes IELTS">
+                                <img class="absolute inset-0 h-full w-full object-cover" src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&amp;fit=crop&amp;w=960&amp;q=80" alt="Belajar untuk persiapan tes bahasa Inggris" loading="lazy"/>
                                 <div class="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent"></div>
                                 <span class="absolute top-space-sm left-space-sm bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm px-space-sm py-1 rounded-full font-bold">
                                     Sertifikasi Bahasa
@@ -405,7 +407,7 @@
                                 <span class="absolute bottom-space-sm left-space-sm text-on-primary font-label-sm text-label-sm flex items-center gap-1">
                                     <span class="material-symbols-outlined text-sm">schedule</span> 15 Menit Baca
                                 </span>
-                            </div>
+                            </a>
                             <div class="p-space-lg flex flex-col flex-1 justify-between">
                                 <div>
                                     <div class="flex items-center gap-space-xs mb-space-xs text-secondary font-label-sm text-label-sm font-bold">
@@ -423,17 +425,18 @@
                                     <span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
                                         <span class="material-symbols-outlined text-base">calendar_month</span> Jadwal Belajar 60 Hari
                                     </span>
-                                    <button class="text-primary font-label-lg text-label-lg font-bold flex items-center gap-0.5 hover:gap-1.5 transition-all" type="button">
-                                        Baca Selengkapnya
+                                    <a class="text-primary font-label-lg text-label-lg font-bold flex items-center gap-0.5 hover:gap-1.5 transition-all" href="https://www.ielts.org/take-a-test/preparation-resources">
+                                        Detail Selengkapnya
                                         <span class="material-symbols-outlined text-base">arrow_forward</span>
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
 
                         <!-- Guide 3 -->
                         <article class="guide-item group bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col overflow-hidden" data-category="esai">
-                            <div class="relative h-48 w-full overflow-hidden bg-gradient-to-br from-primary-container to-secondary">
+                            <a class="relative block h-48 w-full overflow-hidden bg-gradient-to-br from-primary-container to-secondary" href="https://www.studyinjapan.go.jp/en/planning/scholarships/" aria-label="Buka informasi beasiswa MEXT dan studi di Jepang">
+                                <img class="absolute inset-0 h-full w-full object-cover" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=960&amp;q=80" alt="Mahasiswa berdiskusi tentang studi" loading="lazy"/>
                                 <div class="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent"></div>
                                 <span class="absolute top-space-sm left-space-sm bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm px-space-sm py-1 rounded-full font-bold">
                                     Esai &amp; LoA
@@ -441,7 +444,7 @@
                                 <span class="absolute bottom-space-sm left-space-sm text-on-primary font-label-sm text-label-sm flex items-center gap-1">
                                     <span class="material-symbols-outlined text-sm">schedule</span> 10 Menit Baca
                                 </span>
-                            </div>
+                            </a>
                             <div class="p-space-lg flex flex-col flex-1 justify-between">
                                 <div>
                                     <div class="flex items-center gap-space-xs mb-space-xs text-secondary font-label-sm text-label-sm font-bold">
@@ -459,17 +462,18 @@
                                     <span class="font-label-sm text-label-sm text-secondary font-bold flex items-center gap-1">
                                         <span class="material-symbols-outlined text-base">mail</span> 3 Template Email
                                     </span>
-                                    <button class="text-primary font-label-lg text-label-lg font-bold flex items-center gap-0.5 hover:gap-1.5 transition-all" type="button">
-                                        Baca Selengkapnya
+                                    <a class="text-primary font-label-lg text-label-lg font-bold flex items-center gap-0.5 hover:gap-1.5 transition-all" href="https://www.studyinjapan.go.jp/en/planning/scholarships/">
+                                        Detail Selengkapnya
                                         <span class="material-symbols-outlined text-base">arrow_forward</span>
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
 
                         <!-- Guide 4 -->
                         <article class="guide-item group bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col overflow-hidden" data-category="wawancara">
-                            <div class="relative h-48 w-full overflow-hidden bg-gradient-to-br from-tertiary-container to-primary">
+                            <a class="relative block h-48 w-full overflow-hidden bg-gradient-to-br from-tertiary-container to-primary" href="https://www.chevening.org/resource-hub/application-guidance/" aria-label="Buka panduan aplikasi dan wawancara Chevening">
+                                <img class="absolute inset-0 h-full w-full object-cover" src="https://images.unsplash.com/photo-1561489396-888724a1543d?auto=format&amp;fit=crop&amp;w=960&amp;q=80" alt="Sesi wawancara beasiswa" loading="lazy"/>
                                 <div class="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent"></div>
                                 <span class="absolute top-space-sm left-space-sm bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm px-space-sm py-1 rounded-full font-bold">
                                     Strategi Wawancara
@@ -477,7 +481,7 @@
                                 <span class="absolute bottom-space-sm left-space-sm text-on-primary font-label-sm text-label-sm flex items-center gap-1">
                                     <span class="material-symbols-outlined text-sm">schedule</span> 18 Menit Baca
                                 </span>
-                            </div>
+                            </a>
                             <div class="p-space-lg flex flex-col flex-1 justify-between">
                                 <div>
                                     <div class="flex items-center gap-space-xs mb-space-xs text-secondary font-label-sm text-label-sm font-bold">
@@ -495,17 +499,18 @@
                                     <span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
                                         <span class="material-symbols-outlined text-base">forum</span> Video Mock Interview
                                     </span>
-                                    <button class="text-primary font-label-lg text-label-lg font-bold flex items-center gap-0.5 hover:gap-1.5 transition-all" type="button">
-                                        Baca Selengkapnya
+                                    <a class="text-primary font-label-lg text-label-lg font-bold flex items-center gap-0.5 hover:gap-1.5 transition-all" href="https://www.chevening.org/resource-hub/application-guidance/">
+                                        Detail Selengkapnya
                                         <span class="material-symbols-outlined text-base">arrow_forward</span>
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
 
                         <!-- Guide 5 -->
                         <article class="guide-item group bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col overflow-hidden" data-category="dokumen">
-                            <div class="relative h-48 w-full overflow-hidden bg-gradient-to-br from-primary to-secondary">
+                            <a class="relative block h-48 w-full overflow-hidden bg-gradient-to-br from-primary to-secondary" href="https://portal.ahu.go.id/" aria-label="Buka portal Apostille untuk pengesahan dokumen">
+                                <img class="absolute inset-0 h-full w-full object-cover" src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;w=960&amp;q=80" alt="Dokumen persiapan beasiswa" loading="lazy"/>
                                 <div class="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent"></div>
                                 <span class="absolute top-space-sm left-space-sm bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm px-space-sm py-1 rounded-full font-bold">
                                     Dokumen &amp; Administrasi
@@ -513,7 +518,7 @@
                                 <span class="absolute bottom-space-sm left-space-sm text-on-primary font-label-sm text-label-sm flex items-center gap-1">
                                     <span class="material-symbols-outlined text-sm">schedule</span> 8 Menit Baca
                                 </span>
-                            </div>
+                            </a>
                             <div class="p-space-lg flex flex-col flex-1 justify-between">
                                 <div>
                                     <div class="flex items-center gap-space-xs mb-space-xs text-secondary font-label-sm text-label-sm font-bold">
@@ -531,17 +536,18 @@
                                     <span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
                                         <span class="material-symbols-outlined text-base">checklist</span> Checklist PDF Interaktif
                                     </span>
-                                    <button class="text-primary font-label-lg text-label-lg font-bold flex items-center gap-0.5 hover:gap-1.5 transition-all" type="button">
-                                        Baca Selengkapnya
+                                    <a class="text-primary font-label-lg text-label-lg font-bold flex items-center gap-0.5 hover:gap-1.5 transition-all" href="https://portal.ahu.go.id/">
+                                        Detail Selengkapnya
                                         <span class="material-symbols-outlined text-base">arrow_forward</span>
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
 
                         <!-- Guide 6 -->
                         <article class="guide-item group bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col overflow-hidden" data-category="dokumen">
-                            <div class="relative h-48 w-full overflow-hidden bg-gradient-to-br from-secondary to-primary-container">
+                            <a class="relative block h-48 w-full overflow-hidden bg-gradient-to-br from-secondary to-primary-container" href="https://www.chevening.org/resource-hub/application-guidance/" aria-label="Buka panduan dokumen aplikasi beasiswa Chevening">
+                                <img class="absolute inset-0 h-full w-full object-cover" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&amp;fit=crop&amp;w=960&amp;q=80" alt="Menyiapkan dokumen rekomendasi" loading="lazy"/>
                                 <div class="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent"></div>
                                 <span class="absolute top-space-sm left-space-sm bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm px-space-sm py-1 rounded-full font-bold">
                                     Dokumen &amp; Administrasi
@@ -549,7 +555,7 @@
                                 <span class="absolute bottom-space-sm left-space-sm text-on-primary font-label-sm text-label-sm flex items-center gap-1">
                                     <span class="material-symbols-outlined text-sm">schedule</span> 7 Menit Baca
                                 </span>
-                            </div>
+                            </a>
                             <div class="p-space-lg flex flex-col flex-1 justify-between">
                                 <div>
                                     <div class="flex items-center gap-space-xs mb-space-xs text-secondary font-label-sm text-label-sm font-bold">
@@ -567,10 +573,10 @@
                                     <span class="font-label-sm text-label-sm text-secondary font-bold flex items-center gap-1">
                                         <span class="material-symbols-outlined text-base">drafts</span> Template Brag Sheet
                                     </span>
-                                    <button class="text-primary font-label-lg text-label-lg font-bold flex items-center gap-0.5 hover:gap-1.5 transition-all" type="button">
-                                        Baca Selengkapnya
+                                    <a class="text-primary font-label-lg text-label-lg font-bold flex items-center gap-0.5 hover:gap-1.5 transition-all" href="https://www.chevening.org/resource-hub/application-guidance/">
+                                        Detail Selengkapnya
                                         <span class="material-symbols-outlined text-base">arrow_forward</span>
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </article>
@@ -780,9 +786,11 @@
             tabs.forEach(t => {
               t.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
               t.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+              t.setAttribute('aria-pressed', 'false');
             });
             tab.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
             tab.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+            tab.setAttribute('aria-pressed', 'true');
 
             items.forEach(item => {
               const itemCat = item.getAttribute('data-category');
@@ -809,6 +817,13 @@
             }
           });
 
+          try {
+            localStorage.setItem(
+              'caribeasiswa:readiness:v1',
+              JSON.stringify(Array.from(checkItems).map(box => box.checked))
+            );
+          } catch (e) {}
+
           if (scoreText) scoreText.textContent = currentScore + '%';
           if (progressBar) progressBar.style.width = currentScore + '%';
 
@@ -826,9 +841,19 @@
           }
         }
 
+        try {
+          const savedReadiness = JSON.parse(localStorage.getItem('caribeasiswa:readiness:v1') || 'null');
+          if (Array.isArray(savedReadiness) && savedReadiness.length === checkItems.length) {
+            checkItems.forEach((box, index) => {
+              box.checked = Boolean(savedReadiness[index]);
+            });
+          }
+        } catch (e) {}
+
         checkItems.forEach(box => {
           box.addEventListener('change', updateScore);
         });
+        updateScore();
 
         // 3. Mobile Navbar Dropdown
         const menuButton = document.getElementById('mobile-menu-button');
@@ -873,6 +898,16 @@
                     }
 
                     menuButton.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                    openIcon?.classList.remove('hidden');
+                    closeIcon?.classList.add('hidden');
+                    menuButton.setAttribute('aria-expanded', 'false');
+                    menuButton.focus();
                 }
             });
         }
