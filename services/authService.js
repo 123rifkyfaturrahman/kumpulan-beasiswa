@@ -1,29 +1,47 @@
 import { randomBytes, scrypt as scryptCallback, timingSafeEqual, randomUUID } from 'node:crypto';
-import { readFile, rename, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { homedir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 
 const scrypt = promisify(scryptCallback);
-const usersFile = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data', 'users.json');
+const projectDirectory = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const authDataDirectory =
+  process.env.AUTH_DATA_DIR ||
+  (process.platform === 'win32' && process.env.LOCALAPPDATA
+    ? path.join(process.env.LOCALAPPDATA, 'CariBeasiswaID')
+    : path.join(homedir(), '.caribeasiswa-id'));
+const usersFile = path.join(authDataDirectory, 'users.json');
+const legacyUsersFile = path.join(projectDirectory, 'data', 'users.json');
 const passwordKeyLength = 64;
 let storeQueue = Promise.resolve();
 
+async function readUsersFrom(filePath) {
+  const contents = await readFile(filePath, 'utf8');
+  const users = JSON.parse(contents);
+  if (!Array.isArray(users)) {
+    throw new Error('Data akun tidak valid.');
+  }
+  return users;
+}
+
 async function readUsers() {
   try {
-    const contents = await readFile(usersFile, 'utf8');
-    const users = JSON.parse(contents);
-    if (!Array.isArray(users)) {
-      throw new Error('Data akun tidak valid.');
-    }
-    return users;
+    return await readUsersFrom(usersFile);
   } catch (error) {
-    if (error.code === 'ENOENT') return [];
-    throw error;
+    if (error.code !== 'ENOENT') throw error;
+    try {
+      return await readUsersFrom(legacyUsersFile);
+    } catch (legacyError) {
+      if (legacyError.code === 'ENOENT') return [];
+      throw legacyError;
+    }
   }
 }
 
 async function saveUsers(users) {
+  await mkdir(authDataDirectory, { recursive: true });
   const temporaryFile = `${usersFile}.${randomBytes(8).toString('hex')}.tmp`;
   await writeFile(temporaryFile, JSON.stringify(users, null, 2), { flag: 'wx' });
   await rename(temporaryFile, usersFile);
