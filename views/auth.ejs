@@ -21,7 +21,7 @@
                 <p class="mb-2 text-sm font-bold uppercase tracking-wider text-teal-700">CariBeasiswa ID</p>
                 <h1 class="text-2xl font-extrabold text-blue-950"><%= mode === 'register' ? 'Buat akun baru' : 'Masuk ke akun' %></h1>
                 <p class="mt-2 text-sm leading-6 text-slate-600">
-                    Akun bersifat opsional. Kamu tetap dapat menjelajahi informasi beasiswa tanpa login.
+                    Akun opsional. Buat username dan kata sandi sendiri, atau lanjutkan menjelajah tanpa login.
                 </p>
             </div>
 
@@ -30,27 +30,15 @@
             <% } %>
 
             <form action="<%= mode === 'register' ? '/register' : '/login' %>" method="POST" class="space-y-4">
-                <% if (mode === 'register') { %>
-                    <label class="block text-sm font-semibold text-slate-700">
-                        Nama
-                        <input name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" value="<%= name || '' %>" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-blue-800 focus:ring-2 focus:ring-blue-100"/>
-                    </label>
-                <% } %>
                 <label class="block text-sm font-semibold text-slate-700">
-                    Email
-                    <input name="email" type="email" autocomplete="email" required maxlength="254" value="<%= email || '' %>" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-blue-800 focus:ring-2 focus:ring-blue-100"/>
+                    Username
+                    <input name="username" type="text" autocomplete="username" required minlength="3" maxlength="80" value="<%= username || '' %>" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-blue-800 focus:ring-2 focus:ring-blue-100"/>
                 </label>
                 <label class="block text-sm font-semibold text-slate-700">
                     Kata sandi
                     <input name="password" type="password" autocomplete="<%= mode === 'register' ? 'new-password' : 'current-password' %>" required minlength="<%= mode === 'register' ? 8 : 1 %>" maxlength="128" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-blue-800 focus:ring-2 focus:ring-blue-100"/>
                     <% if (mode === 'register') { %><span class="mt-1 block text-xs font-normal text-slate-500">Minimal 8 karakter.</span><% } %>
                 </label>
-                <% if (mode === 'register') { %>
-                    <label class="block text-sm font-semibold text-slate-700">
-                        Ulangi kata sandi
-                        <input name="confirmPassword" type="password" autocomplete="new-password" required minlength="8" maxlength="128" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-blue-800 focus:ring-2 focus:ring-blue-100"/>
-                    </label>
-                <% } %>
                 <button type="submit" class="w-full rounded-lg bg-blue-950 px-4 py-3 font-bold text-white transition hover:bg-blue-900">
                     <%= mode === 'register' ? 'Daftar' : 'Masuk' %>
                 </button>

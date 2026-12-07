@@ -36,21 +36,20 @@ function withStoreLock(operation) {
 }
 
 function publicUser(user) {
-  return { id: user.id, name: user.name, email: user.email };
+  const username = user.username || user.name;
+  return { id: user.id, name: username, username };
 }
 
-export async function registerUser({ name, email, password }) {
-  const normalizedName = String(name || '').trim();
-  const normalizedEmail = String(email || '').trim().toLowerCase();
+export async function registerUser({ username, password }) {
+  const normalizedUsername = String(username || '').trim();
   const normalizedPassword = String(password || '');
 
-  if (normalizedName.length < 2 || normalizedName.length > 80) {
-    const error = new Error('Nama harus terdiri dari 2 sampai 80 karakter.');
-    error.code = 'VALIDATION';
-    throw error;
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail) || normalizedEmail.length > 254) {
-    const error = new Error('Masukkan alamat email yang valid.');
+  if (
+    normalizedUsername.length < 3 ||
+    normalizedUsername.length > 80 ||
+    /[\u0000-\u001f\u007f]/.test(normalizedUsername)
+  ) {
+    const error = new Error('Username harus terdiri dari 3 sampai 80 karakter.');
     error.code = 'VALIDATION';
     throw error;
   }
@@ -62,9 +61,14 @@ export async function registerUser({ name, email, password }) {
 
   return withStoreLock(async () => {
     const users = await readUsers();
-    if (users.some((user) => user.email === normalizedEmail)) {
-      const error = new Error('Email sudah terdaftar. Silakan masuk.');
-      error.code = 'EMAIL_EXISTS';
+    const usernameKey = normalizedUsername.toLowerCase();
+    if (
+      users.some((user) =>
+        String(user.username || user.name || '').trim().toLowerCase() === usernameKey
+      )
+    ) {
+      const error = new Error('Username sudah digunakan. Silakan pilih username lain.');
+      error.code = 'USERNAME_EXISTS';
       throw error;
     }
 
@@ -72,8 +76,7 @@ export async function registerUser({ name, email, password }) {
     const passwordHash = (await scrypt(normalizedPassword, salt, passwordKeyLength)).toString('hex');
     const user = {
       id: randomUUID(),
-      name: normalizedName,
-      email: normalizedEmail,
+      username: normalizedUsername,
       salt,
       passwordHash,
     };
@@ -83,13 +86,16 @@ export async function registerUser({ name, email, password }) {
   });
 }
 
-export async function authenticateUser({ email, password }) {
-  const normalizedEmail = String(email || '').trim().toLowerCase();
+export async function authenticateUser({ username, password }) {
+  const usernameKey = String(username || '').trim().toLowerCase();
   const normalizedPassword = String(password || '');
 
   return withStoreLock(async () => {
     const users = await readUsers();
-    const user = users.find((candidate) => candidate.email === normalizedEmail);
+    const user = users.find(
+      (candidate) =>
+        String(candidate.username || candidate.name || '').trim().toLowerCase() === usernameKey
+    );
     if (!user || typeof user.salt !== 'string' || typeof user.passwordHash !== 'string') {
       return null;
     }

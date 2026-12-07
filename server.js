@@ -83,15 +83,15 @@ app.get('/', (req, res) => {
 });
 
 app.get('/login', (req, res) => {
-  res.render('auth', { mode: 'login', error: null, email: '' });
+  res.render('auth', { mode: 'login', error: null, username: '' });
 });
 
 app.post('/login', async (req, res) => {
   try {
     const user = await authenticateUser(req.body);
     if (!user) {
-      return renderAuthError(res, 'login', 'Email atau kata sandi tidak sesuai.', {
-        email: String(req.body.email || ''),
+      return renderAuthError(res, 'login', 'Username atau kata sandi tidak sesuai.', {
+        username: String(req.body.username || ''),
       });
     }
     createSession(user, res);
@@ -99,34 +99,35 @@ app.post('/login', async (req, res) => {
   } catch (error) {
     console.error('Gagal memproses login:', error);
     return renderAuthError(res, 'login', 'Terjadi kendala saat masuk. Silakan coba lagi.', {
-      email: String(req.body.email || ''),
+      username: String(req.body.username || ''),
     }, 500);
   }
 });
 
 app.get('/register', (req, res) => {
-  res.render('auth', { mode: 'register', error: null, name: '', email: '' });
+  res.render('auth', { mode: 'register', error: null, username: '' });
 });
 
 app.post('/register', async (req, res) => {
-  const name = String(req.body.name || '');
-  const email = String(req.body.email || '');
-  if (req.body.password !== req.body.confirmPassword) {
-    return renderAuthError(res, 'register', 'Konfirmasi kata sandi tidak sama.', { name, email });
-  }
-
   try {
-    const user = await registerUser({ name, email, password: req.body.password });
+    const user = await registerUser({
+      username: req.body.username,
+      password: req.body.password,
+    });
     createSession(user, res);
     return res.redirect('/');
   } catch (error) {
-    if (error.code === 'EMAIL_EXISTS' || error.code === 'VALIDATION') {
-      return renderAuthError(res, 'register', error.message, { name, email });
+    if (error.code === 'USERNAME_EXISTS' || error.code === 'VALIDATION') {
+      return renderAuthError(res, 'register', error.message, {
+        username: String(req.body.username || ''),
+      });
     }
     console.error('Gagal memproses pendaftaran:', error);
-    return renderAuthError(res, 'register', 'Terjadi kendala saat mendaftar. Silakan coba lagi.', {
-      name,
-      email,
+    const message = ['EACCES', 'EPERM', 'EROFS'].includes(error.code)
+      ? 'Server tidak memiliki izin untuk menyimpan akun. Pastikan folder data dapat ditulis.'
+      : 'Terjadi kendala saat mendaftar. Silakan coba lagi.';
+    return renderAuthError(res, 'register', message, {
+      username: String(req.body.username || ''),
     }, 500);
   }
 });
