@@ -161,6 +161,13 @@
 
         <!-- Bagian Kanan -->
         <div class="flex items-center gap-space-md">
+            <% if (currentUser) { %>
+                <form action="/logout" method="POST">
+                    <button class="whitespace-nowrap rounded-lg px-2 py-2 text-xs font-bold text-primary hover:bg-surface-container-low" type="submit">Keluar</button>
+                </form>
+            <% } else { %>
+                <a class="whitespace-nowrap rounded-lg bg-primary px-3 py-2 text-xs font-bold text-on-primary hover:bg-primary-container" href="/login">Masuk / Daftar</a>
+            <% } %>
 
             <!-- Pencarian -->
             <form action="/cari-beasiswa" method="GET" class="relative hidden lg:block w-56">

@@ -129,6 +129,13 @@
                 <a class="px-space-md py-space-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all font-label-lg text-label-lg rounded-lg" href="/kontak">Kontak</a>
             </nav>
             <div class="flex items-center gap-space-md">
+                <% if (currentUser) { %>
+                    <form action="/logout" method="POST">
+                        <button class="whitespace-nowrap rounded-lg px-2 py-2 text-xs font-bold text-primary hover:bg-surface-container-low" type="submit">Keluar</button>
+                    </form>
+                <% } else { %>
+                    <a class="whitespace-nowrap rounded-lg bg-primary px-3 py-2 text-xs font-bold text-on-primary hover:bg-primary-container" href="/login">Masuk / Daftar</a>
+                <% } %>
                 <form action="/cari-beasiswa" class="relative hidden md:block w-56 lg:w-64" method="GET">
                     <input class="w-full bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg pl-9 pr-space-md py-space-sm placeholder:text-on-surface-variant focus:outline-none focus:bg-surface-container-lowest transition-colors" name="keyword" placeholder="Cari beasiswa, jenjang..." type="text"/>
                     <span class="material-symbols-outlined text-on-surface-variant text-base absolute left-space-sm top-1/2 -translate-y-1/2 pointer-events-none">search</span>

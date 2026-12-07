@@ -117,6 +117,14 @@
 
             <div class="flex items-center gap-2">
 
+                <% if (currentUser) { %>
+                    <form action="/logout" method="POST">
+                        <button class="whitespace-nowrap rounded-lg px-2 py-2 text-xs font-bold text-primary hover:bg-slate-50" type="submit">Keluar</button>
+                    </form>
+                <% } else { %>
+                    <a href="/login" class="whitespace-nowrap rounded-lg bg-blue-950 px-3 py-2 text-xs font-bold text-white hover:bg-blue-900">Masuk / Daftar</a>
+                <% } %>
+
                 <a href="/bookmark"
                    aria-label="Daftar bookmark"
                    class="relative rounded-xl p-2 text-primary hover:bg-slate-100">
