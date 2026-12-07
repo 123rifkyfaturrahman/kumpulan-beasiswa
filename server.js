@@ -1,7 +1,6 @@
 import express from 'express';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { randomBytes } from 'node:crypto';
 import {
   getAllScholarships,
   getFeaturedScholarships,
@@ -14,16 +13,12 @@ import {
   syncBeasiswaToAppState,
   getSyncState,
 } from './services/beasiswaApiService.js';
-import { authenticateUser, registerUser } from './services/authService.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
-const sessions = new Map();
-const sessionLifetimeMs = 7 * 24 * 60 * 60 * 1000;
-const sessionCookieName = 'caribeasiswa_session';
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
@@ -31,46 +26,6 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
-app.use((req, res, next) => {
-  const cookie = (req.headers.cookie || '')
-    .split(';')
-    .map((part) => part.trim())
-    .find((part) => part.startsWith(`${sessionCookieName}=`));
-  const token = cookie ? cookie.slice(sessionCookieName.length + 1) : '';
-  const session = sessions.get(token);
-
-  if (session && session.expiresAt > Date.now()) {
-    req.authSessionToken = token;
-    res.locals.currentUser = session.user;
-  } else {
-    if (session) sessions.delete(token);
-    res.locals.currentUser = null;
-  }
-  next();
-});
-
-function createSession(user, res) {
-  const token = randomBytes(32).toString('hex');
-  sessions.set(token, { user, expiresAt: Date.now() + sessionLifetimeMs });
-  const secure = process.env.NODE_ENV === 'production' ? '; Secure' : '';
-  res.setHeader(
-    'Set-Cookie',
-    `${sessionCookieName}=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${sessionLifetimeMs / 1000}${secure}`
-  );
-}
-
-function clearSession(req, res) {
-  if (req.authSessionToken) sessions.delete(req.authSessionToken);
-  const secure = process.env.NODE_ENV === 'production' ? '; Secure' : '';
-  res.setHeader(
-    'Set-Cookie',
-    `${sessionCookieName}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0${secure}`
-  );
-}
-
-function renderAuthError(res, mode, error, values = {}, status = 400) {
-  return res.status(status).render('auth', { mode, error, ...values });
-}
 
 // Halaman utama
 app.get('/', (req, res) => {
@@ -80,61 +35,6 @@ app.get('/', (req, res) => {
     featuredScholarships,
     beasiswasCount: all.length,
   });
-});
-
-app.get('/login', (req, res) => {
-  res.render('auth', { mode: 'login', error: null, username: '' });
-});
-
-app.post('/login', async (req, res) => {
-  try {
-    const user = await authenticateUser(req.body);
-    if (!user) {
-      return renderAuthError(res, 'login', 'Username atau kata sandi tidak sesuai.', {
-        username: String(req.body.username || ''),
-      });
-    }
-    createSession(user, res);
-    return res.redirect('/');
-  } catch (error) {
-    console.error('Gagal memproses login:', error);
-    return renderAuthError(res, 'login', 'Terjadi kendala saat masuk. Silakan coba lagi.', {
-      username: String(req.body.username || ''),
-    }, 500);
-  }
-});
-
-app.get('/register', (req, res) => {
-  res.render('auth', { mode: 'register', error: null, username: '' });
-});
-
-app.post('/register', async (req, res) => {
-  try {
-    const user = await registerUser({
-      username: req.body.username,
-      password: req.body.password,
-    });
-    createSession(user, res);
-    return res.redirect('/');
-  } catch (error) {
-    if (error.code === 'USERNAME_EXISTS' || error.code === 'VALIDATION') {
-      return renderAuthError(res, 'register', error.message, {
-        username: String(req.body.username || ''),
-      });
-    }
-    console.error('Gagal memproses pendaftaran:', error);
-    const message = ['EACCES', 'EPERM', 'EROFS'].includes(error.code)
-      ? 'Server tidak memiliki izin untuk menyimpan akun. Pastikan folder data dapat ditulis.'
-      : 'Terjadi kendala saat mendaftar. Silakan coba lagi.';
-    return renderAuthError(res, 'register', message, {
-      username: String(req.body.username || ''),
-    }, 500);
-  }
-});
-
-app.post('/logout', (req, res) => {
-  clearSession(req, res);
-  res.redirect('/');
 });
 
 // Pencarian & Katalog Beasiswa
@@ -293,6 +193,9 @@ app.post('/api/scholarships/sync', async (req, res) => {
 
 // Stub remaining Laravel Breeze / Auth / Admin routes
 const stubbedExactPaths = new Set([
+  '/login',
+  '/logout',
+  '/register',
   '/dashboard',
   '/profile',
   '/forgot-password',
